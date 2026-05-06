@@ -7,7 +7,7 @@ jobs:
     strategy:
       matrix:
         path:
-          - check: "libc8"
+          - check: "src"
             exclude: ""
           - check: "test"
             exclude: ""
