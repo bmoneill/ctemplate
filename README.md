@@ -42,6 +42,7 @@ git submodule init
 git submodule update
 rm src/mylib.c src/mylib.h test/test_mylib.c tools/mytool.c
 nano src/CMakeLists.txt # Change lines 4-6 to match your library name and version
+
 # Add your own source files and tests now!
 ```
 
