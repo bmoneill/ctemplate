@@ -95,6 +95,20 @@ $(document).ready(function(){initNavTree('index.html',''); initResizable(); });
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md_README"></a> This is a template repository for C libraries. It provides a basic structure and build system to help you get started with your C library project.</p>
 <h1><a class="anchor" id="autotoc_md1"></a>
+Table of Contents</h1>
+<ul>
+<li>Features</li>
+<li>Getting Started</li>
+<li>Building Your Library<ul>
+<li>Build Options</li>
+</ul>
+</li>
+<li>Creating Tests</li>
+<li>Running Tests</li>
+<li>Building Docs</li>
+<li>Further Reading</li>
+</ul>
+<h1><a class="anchor" id="autotoc_md2"></a>
 Features</h1>
 <ul>
 <li>A simple and clean directory structure</li>
@@ -102,9 +116,9 @@ Features</h1>
 <li>Support for building static and shared libraries</li>
 <li>Support for building and running tests using CTest and Unity</li>
 <li>Support for building web documentation using Doxygen</li>
-<li>CI and GitHub Pages docs generation via GitHub Actions</li>
+<li>CI, linting, and GitHub Pages docs generation via GitHub Actions</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md2"></a>
+<h1><a class="anchor" id="autotoc_md3"></a>
 Getting Started</h1>
 <p>To get started with this template, simply clone the repository, initialize the Unity submodule, remove the example source/test files, and start adding your own source files and tests.</p>
 <p>You can do all this with the following commands:</p>
@@ -115,24 +129,66 @@ Getting Started</h1>
 <div class="line">rm src/mylib.c src/mylib.h test/test_mylib.c tools/mytool.c</div>
 <div class="line">nano src/CMakeLists.txt # Change lines 4-6 to match your library name and version</div>
 <div class="line"># Add your own source files and tests now!</div>
-</div><!-- fragment --><p>Add your source files to the <code>src/</code> directory, your test files to the <code>test/</code> directory, and source files for any binaries in <code>tools/</code>. The CMake build system will automatically find and build everything.</p>
-<h1><a class="anchor" id="autotoc_md3"></a>
+</div><!-- fragment --><p>Add your source files to the <code>src/</code> directory, your test files to the <code>test/</code> directory, and source files for any binaries in <code>tools/</code>. The CMake build system will automatically find and build everything for you.</p>
+<h1><a class="anchor" id="autotoc_md4"></a>
 Building Your Library</h1>
 <p>To build your library, simply run the following commands in the root directory of the project:</p>
 <div class="fragment"><div class="line">cmake -S . -B build</div>
 <div class="line">cmake --build build</div>
-</div><!-- fragment --><h1><a class="anchor" id="autotoc_md4"></a>
-Build Options</h1>
+</div><!-- fragment --><h2><a class="anchor" id="autotoc_md5"></a>
+Build Options</h2>
 <p>You can disable building tests and tools by passing the appropriate options to CMake:</p>
 <div class="fragment"><div class="line">cmake -S . -B build -DTEST=OFF -DTOOLS=OFF</div>
-</div><!-- fragment --><h1><a class="anchor" id="autotoc_md5"></a>
+</div><!-- fragment --><h1><a class="anchor" id="autotoc_md6"></a>
+Creating Tests</h1>
+<p>To create tests for your library, add test source files to the <code>test/</code> directory. Each test file should include the Unity header and define test functions using the Unity macros. For example:</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &quot;unity.h&quot;</span></div>
+<div class="line"><span class="preprocessor">#include &quot;<a class="code" href="mylib_8h.html">mylib.h</a>&quot;</span></div>
+<div class="line"><span class="keywordtype">void</span> setUp(<span class="keywordtype">void</span>) {</div>
+<div class="line">    <span class="comment">// This is run before EACH TEST</span></div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> tearDown(<span class="keywordtype">void</span>) {</div>
+<div class="line">    <span class="comment">// This is run after EACH TEST</span></div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">void</span> test_MyFunction_Should_Return_ExpectedValue(<span class="keywordtype">void</span>) {</div>
+<div class="line">    <span class="comment">// ARRANGE</span></div>
+<div class="line">    <span class="comment">// Set up any necessary variables, inputs, and expected outputs for the test.</span></div>
+<div class="line">    <span class="keywordtype">int</span> input = 5; <span class="comment">// Passing this into the function</span></div>
+<div class="line">    <span class="keywordtype">int</span> expected = 25; <span class="comment">// Expected return value</span></div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">// ACT</span></div>
+<div class="line">    <span class="comment">// Store the result of the function in a variable so we can compare it to</span></div>
+<div class="line">    <span class="comment">// the expected value.</span></div>
+<div class="line">    <span class="keywordtype">int</span> result = MyFunction(input);</div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">// ASSERT</span></div>
+<div class="line">    <span class="comment">// Expected always comes first, then the actual result from the function.</span></div>
+<div class="line">    TEST_ASSERT_EQUAL_INT(expected, result);</div>
+<div class="line">}</div>
+<div class="ttc" id="amylib_8h_html"><div class="ttname"><a href="mylib_8h.html">mylib.h</a></div><div class="ttdoc">Header file for the mylib library. This file declares the functions provided by the mylib library.</div></div>
+</div><!-- fragment --><p>Test files should be named with the pattern <code>test_*.c</code> and will be automatically included in the test build. You can run the tests using CTest as described in the next section.</p>
+<h1><a class="anchor" id="autotoc_md7"></a>
 Running Tests</h1>
 <p>To run the tests, first build the project with tests enabled (the default), and then run:</p>
 <div class="fragment"><div class="line"># Replace YOUR_BUILD_DIR with the actual build directory you used in the</div>
 <div class="line"># previous step (probably &#39;build&#39;)</div>
 <div class="line">ctest --test-dir YOUR_BUILD_DIR</div>
 <div class="line">ctest --test-dir YOUR_BUILD_DIR -T coverage # Get code coverage</div>
-</div><!-- fragment --> </div></div><!-- PageDoc -->
+</div><!-- fragment --><h1><a class="anchor" id="autotoc_md8"></a>
+Building Docs</h1>
+<p>To generate documentation using Doxygen, first make sure you have Doxygen installed, then run the following command in the root directory of the project:</p>
+<div class="fragment"><div class="line">doxygen Doxyfile</div>
+</div><!-- fragment --><p>Check the first line of the Doxygen configuration file to see how to set the project name and description. The generated documentation will be in the <code>docs/</code> directory. Check out the sample source file to see how to use Doxygen docstrings in your code.</p>
+<h1><a class="anchor" id="autotoc_md9"></a>
+Further Reading</h1>
+<ul>
+<li><a href="https://cmake.org/documentation/">CMake Documentation</a></li>
+<li><a href="https://github.com/ThrowTheSwitch/Unity">Unity Test Framework</a></li>
+<li><a href="https://www.doxygen.nl/manual/index.html">Doxygen Documentation</a> </li>
+</ul>
+</div></div><!-- PageDoc -->
 </div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->
