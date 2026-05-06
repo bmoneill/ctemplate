@@ -3,6 +3,17 @@
 This is a template repository for C libraries. It provides a basic structure and
 build system to help you get started with your C library project.
 
+## Table of Contents
+
+- [Features](#features)
+- [Getting Started](#getting-started)
+- [Building Your Library](#building-your-library)
+  - [Build Options](#build-options)
+- [Creating Tests](#creating-tests)
+- [Running Tests](#running-tests)
+- [Building Docs](#building-docs)
+- [Further Reading](#further-reading)
+
 ## Features
 
 - A simple and clean directory structure
@@ -10,7 +21,7 @@ build system to help you get started with your C library project.
 - Support for building static and shared libraries
 - Support for building and running tests using CTest and Unity
 - Support for building web documentation using Doxygen
-- CI and GitHub Pages docs generation via GitHub Actions
+- CI, linting, and GitHub Pages docs generation via GitHub Actions
 
 ## Getting Started
 
@@ -32,7 +43,7 @@ nano src/CMakeLists.txt # Change lines 4-6 to match your library name and versio
 
 Add your source files to the `src/` directory, your test files to the `test/`
 directory, and source files for any binaries in `tools/`. The CMake build system
-will automatically find and build everything.
+will automatically find and build everything for you.
 
 ## Building Your Library
 
@@ -44,13 +55,51 @@ cmake -S . -B build
 cmake --build build
 ```
 
-## Build Options
+### Build Options
 
 You can disable building tests and tools by passing the appropriate options to CMake:
 
 ```bash
 cmake -S . -B build -DTEST=OFF -DTOOLS=OFF
 ```
+
+## Creating Tests
+
+To create tests for your library, add test source files to the `test/` directory.
+Each test file should include the Unity header and define test functions using
+the Unity macros. For example:
+
+```c
+#include "unity.h"
+#include "mylib.h"
+void setUp(void) {
+    // This is run before EACH TEST
+}
+
+void tearDown(void) {
+    // This is run after EACH TEST
+}
+
+void test_MyFunction_Should_Return_ExpectedValue(void) {
+    // ARRANGE
+    // Set up any necessary variables, inputs, and expected outputs for the test.
+    int input = 5; // Passing this into the function
+    int expected = 25; // Expected return value
+
+    // ACT
+    // Store the result of the function in a variable so we can compare it to
+    // the expected value.
+    int result = MyFunction(input);
+
+    // ASSERT
+    // Expected always comes first, then the actual result from the function.
+    TEST_ASSERT_EQUAL_INT(expected, result);
+}
+```
+
+Test files should be named with the pattern `test_*.c` and will be automatically
+included in the test build. You can run the tests using CTest as described in
+the next section.
 
 ## Running Tests
 
@@ -63,3 +112,22 @@ then run:
 ctest --test-dir YOUR_BUILD_DIR
 ctest --test-dir YOUR_BUILD_DIR -T coverage # Get code coverage
 ```
+
+## Building Docs
+
+To generate documentation using Doxygen, first make sure you have Doxygen installed,
+then run the following command in the root directory of the project:
+
+```bash
+doxygen Doxyfile
+```
+
+Check the first line of the Doxygen configuration file to see how to set the project
+name and description. The generated documentation will be in the `docs/` directory.
+Check out the sample source file to see how to use Doxygen docstrings in your code.
+
+## Further Reading
+
+- [CMake Documentation](https://cmake.org/documentation/)
+- [Unity Test Framework](https://github.com/ThrowTheSwitch/Unity)
+- [Doxygen Documentation](https://www.doxygen.nl/manual/index.html)
