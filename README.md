@@ -1,5 +1,9 @@
 # ctemplate: A C library template repository
 
+[![CI](https://github.com/bmoneill/ctemplate/actions/workflows/ci.yml/badge.svg)](https://github.com/bmoneill/ctemplate/actions/workflows/ci.yml)
+[![Docs](https://github.com/bmoneill/ctemplate/actions/workflows/docs.yml/badge.svg)](https://github.com/bmoneill/ctemplate/actions/workflows/docs.yml)
+[![Linting](https://github.com/bmoneill/ctemplate/actions/workflows/linting.yml/badge.svg)](https://github.com/bmoneill/ctemplate/actions/workflows/linting.yml)
+
 This is a template repository for C libraries. It provides a basic structure and
 build system to help you get started with your C library project.
 
