@@ -1,0 +1,9 @@
+build*
+vgcore*
+gmon.out
+
+docs/html
+
+# Editor stuff
+.zed
+.clangd
