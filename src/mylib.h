@@ -1,3 +1,8 @@
+/**
+ * @file mylib.h
+ * @brief Header file for the mylib library.
+ * This file declares the functions provided by the mylib library.
+ */
 #ifndef MYLIB_H
 #define MYLIB_H
 
