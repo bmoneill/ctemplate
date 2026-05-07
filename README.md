@@ -152,4 +152,4 @@ submodule and [CodeCoverage.cmake](CMakeModules/CodeCoverage.cmake), is released
 under the CC0 1.0 Universal License. See the [LICENSE](LICENSE) file for details.
 The Unity submodule is licensed under the MIT License (see
 [external/Unity/LICENSE.txt](external/Unity/LICENSE.txt)), and the
-CodeCodeCoverage.cmake file is licensed under the BSD 3-Clause License (see [CMakeModules/CodeCoverage.cmake](CMakeModules/CodeCoverage.cmake)).
+CodeCoverage.cmake file is licensed under the BSD 3-Clause License (see [CMakeModules/CodeCoverage.cmake](CMakeModules/CodeCoverage.cmake)).
