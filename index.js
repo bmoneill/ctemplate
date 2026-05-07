@@ -9,5 +9,7 @@ var index =
     [ "Creating Tests", "index.html#autotoc_md6", null ],
     [ "Running Tests", "index.html#autotoc_md7", null ],
     [ "Building Docs", "index.html#autotoc_md8", null ],
-    [ "Further Reading", "index.html#autotoc_md9", null ]
+    [ "Workflow Status Badges", "index.html#autotoc_md9", null ],
+    [ "Further Reading", "index.html#autotoc_md10", null ],
+    [ "License", "index.html#autotoc_md11", null ]
 ];
