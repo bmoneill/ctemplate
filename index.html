@@ -94,7 +94,7 @@ $(document).ready(function(){initNavTree('index.html',''); initResizable(); });
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md_README"></a> <a href="https://github.com/bmoneill/ctemplate/actions/workflows/ci.yml"><img src="https://github.com/bmoneill/ctemplate/actions/workflows/ci.yml/badge.svg" alt="CI" style="pointer-events: none;" class="inline"/></a> <a href="https://github.com/bmoneill/ctemplate/actions/workflows/docs.yml"><img src="https://github.com/bmoneill/ctemplate/actions/workflows/docs.yml/badge.svg" alt="Docs" style="pointer-events: none;" class="inline"/></a> <a href="https://github.com/bmoneill/ctemplate/actions/workflows/linting.yml"><img src="https://github.com/bmoneill/ctemplate/actions/workflows/linting.yml/badge.svg" alt="Linting" style="pointer-events: none;" class="inline"/></a></p>
-<p>This is a template repository for C libraries. It provides a basic structure and build system to help you get started with your C library project.</p>
+<p>This is a template repository for C libraries. It should work on any Unix-like operating system (Linux, macOS, *BSD...). It provides a basic structure and build system to help you get started with your C library project. This project is aimed towards beginner C programmers who want to focus on learning the language without worrying about setting up a build system or testing framework.</p>
 <h1><a class="anchor" id="autotoc_md1"></a>
 Table of Contents</h1>
 <ul>
@@ -108,7 +108,10 @@ Table of Contents</h1>
 <li>Running Tests</li>
 <li>Building Docs</li>
 <li>Workflow Status Badges</li>
-<li>Further Reading</li>
+<li>Further Reading<ul>
+<li>Resources for Learning C</li>
+</ul>
+</li>
 <li>License</li>
 </ul>
 <h1><a class="anchor" id="autotoc_md2"></a>
@@ -190,12 +193,20 @@ Workflow Status Badges</h1>
 <p>The badges at the top of this README show the status of the CI, documentation build, and linting workflows. When using this template for your own project, make sure to update the badge URLs to point to your own repository.</p>
 <h1><a class="anchor" id="autotoc_md10"></a>
 Further Reading</h1>
+<p>Below is documentation for the tools used in this repository.</p>
 <ul>
 <li><a href="https://cmake.org/documentation/">CMake Documentation</a></li>
 <li><a href="https://github.com/ThrowTheSwitch/Unity">Unity Test Framework</a></li>
 <li><a href="https://www.doxygen.nl/manual/index.html">Doxygen Documentation</a></li>
 </ul>
-<h1><a class="anchor" id="autotoc_md11"></a>
+<h2><a class="anchor" id="autotoc_md11"></a>
+Resources for Learning C</h2>
+<ul>
+<li><a href="https://www.amazon.com/dp/0131103628">C Programming Language: 2nd Edition</a>. Seriously. Read this book if you can get your hands on it. Some things are a bit outdated, but C really hasn't changed <em>that</em> much since it was first standardized. Great for a hands-on learning experience.</li>
+<li><a href="https://beej.us/guide/bgc/html/split/">Beej's Guide to C Programming</a>. A more modern, very extensive but still reader-friendly guide.</li>
+<li><a href="https://github.com/jflaherty/ptrtut13/blob/master/md/pointers.md">A Tutorial on Pointers and Arrays in C</a>. This tutorial focuses mainly on pointers, which is something a lot of beginners struggle to understand.</li>
+</ul>
+<h1><a class="anchor" id="autotoc_md12"></a>
 License</h1>
 <p>All text, code, and documentation in this repository, besides the Unity submodule and <a href="CMakeModules/CodeCoverage.cmake">CodeCoverage.cmake</a>, is released under the CC0 1.0 Universal License. See the [LICENSE](LICENSE) file for details. The Unity submodule is licensed under the MIT License (see <a href="external/Unity/LICENSE.txt">external/Unity/LICENSE.txt</a>), and the CodeCoverage.cmake file is licensed under the BSD 3-Clause License (see <a href="CMakeModules/CodeCoverage.cmake">CMakeModules/CodeCoverage.cmake</a>). </p>
 </div></div><!-- PageDoc -->
