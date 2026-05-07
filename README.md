@@ -4,8 +4,11 @@
 [![Docs](https://github.com/bmoneill/ctemplate/actions/workflows/docs.yml/badge.svg)](https://github.com/bmoneill/ctemplate/actions/workflows/docs.yml)
 [![Linting](https://github.com/bmoneill/ctemplate/actions/workflows/linting.yml/badge.svg)](https://github.com/bmoneill/ctemplate/actions/workflows/linting.yml)
 
-This is a template repository for C libraries. It provides a basic structure and
-build system to help you get started with your C library project.
+This is a template repository for C libraries. It should work on any Unix-like
+operating system (Linux, macOS, \*BSD...). It provides a basic structure and
+build system to help you get started with your C library project. This project
+is aimed towards beginner C programmers who want to focus on learning the language
+without worrying about setting up a build system or testing framework.
 
 ## Table of Contents
 
@@ -18,6 +21,7 @@ build system to help you get started with your C library project.
 - [Building Docs](#building-docs)
 - [Workflow Status Badges](#workflow-status-badges)
 - [Further Reading](#further-reading)
+  - [Resources for Learning C](#resources-for-learning-c)
 - [License](#license)
 
 ## Features
@@ -141,9 +145,23 @@ to update the badge URLs to point to your own repository.
 
 ## Further Reading
 
+Below is documentation for the tools used in this repository.
+
 - [CMake Documentation](https://cmake.org/documentation/)
 - [Unity Test Framework](https://github.com/ThrowTheSwitch/Unity)
 - [Doxygen Documentation](https://www.doxygen.nl/manual/index.html)
+
+### Resources for Learning C
+
+- [C Programming Language: 2nd Edition](https://www.amazon.com/dp/0131103628). Seriously.
+  Read this book if you can get your hands on it. Some things are a bit outdated,
+  but C really hasn't changed _that_ much since it was first standardized. Great
+  for a hands-on learning experience.
+- [Beej's Guide to C Programming](https://beej.us/guide/bgc/html/split/). A more
+  modern, very extensive but still reader-friendly guide.
+- [A Tutorial on Pointers and Arrays in C](https://github.com/jflaherty/ptrtut13/blob/master/md/pointers.md).
+  This tutorial focuses mainly on pointers, which is something a lot of
+  beginners struggle to understand.
 
 ## License
 
