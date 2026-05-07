@@ -16,7 +16,9 @@ build system to help you get started with your C library project.
 - [Creating Tests](#creating-tests)
 - [Running Tests](#running-tests)
 - [Building Docs](#building-docs)
+- [Workflow Status Badges](#workflow-status-badges)
 - [Further Reading](#further-reading)
+- [License](#license)
 
 ## Features
 
@@ -131,8 +133,23 @@ Check the first line of the Doxygen configuration file to see how to set the pro
 name and description. The generated documentation will be in the `docs/` directory.
 Check out the sample source file to see how to use Doxygen docstrings in your code.
 
+## Workflow Status Badges
+
+The badges at the top of this README show the status of the CI, documentation build,
+and linting workflows. When using this template for your own project, make sure
+to update the badge URLs to point to your own repository.
+
 ## Further Reading
 
 - [CMake Documentation](https://cmake.org/documentation/)
 - [Unity Test Framework](https://github.com/ThrowTheSwitch/Unity)
 - [Doxygen Documentation](https://www.doxygen.nl/manual/index.html)
+
+## License
+
+All text, code, and documentation in this repository, besides the Unity
+submodule and [CodeCoverage.cmake](CMakeModules/CodeCoverage.cmake), is released
+under the CC0 1.0 Universal License. See the [LICENSE](LICENSE) file for details.
+The Unity submodule is licensed under the MIT License (see
+[external/Unity/LICENSE.txt](external/Unity/LICENSE.txt)), and the
+CodeCodeCoverage.cmake file is licensed under the BSD 3-Clause License (see [CMakeModules/CodeCoverage.cmake](CMakeModules/CodeCoverage.cmake)).
