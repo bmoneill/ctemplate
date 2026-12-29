@@ -170,8 +170,13 @@ doxygen Doxyfile
 ```
 
 Check the first line of the Doxygen configuration file to see how to set the project
-name and description. The generated documentation will be in the `docs/` directory.
+name and description. The generated documentation will be in the `docs/html/` directory.
 Check out the sample source file to see how to use Doxygen docstrings in your code.
+
+Man pages go in `docs/man/`, in a directory for each section (`man1/` for programs,
+`man3/` for library functions, and so on). They are installed along with your
+library when you run `cmake --install build`. See `docs/man/man3/mylib_add.3` for
+an example, and delete it when you remove the other example files.
 
 ## Workflow Status Badges
 

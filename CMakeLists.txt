@@ -69,3 +69,5 @@ endif()
 if(TEST)
   Build_Tests()
 endif()
+
+add_subdirectory(docs/man)
