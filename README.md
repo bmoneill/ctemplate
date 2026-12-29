@@ -57,7 +57,7 @@ git clone https://github.com/bmoneill/ctemplate
 cd ctemplate
 git submodule init
 git submodule update
-rm src/mylib.c src/mylib.h test/test_mylib.c tools/mytool.c
+rm -f src/mylib.c src/mylib.h test/test_mylib.c tools/mytool.c docs/man/man3/mylib_add.3
 nano CMakeLists.txt # Set LIBRARY_NAME and LIBRARY_VERSION near the top
 
 # Add your own source files and tests now!
