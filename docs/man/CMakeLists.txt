@@ -1,4 +1,3 @@
-project("ctemplate" C)
 include(GNUInstallDirs)
 
 install(DIRECTORY man1/ DESTINATION ${CMAKE_INSTALL_MANDIR}/man1
