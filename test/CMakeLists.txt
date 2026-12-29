@@ -24,7 +24,7 @@ endfunction()
 # Add individual tests here
 file(GLOB TEST_FILES CONFIGURE_DEPENDS "test_*.c")
 foreach(test_file ${TEST_FILES})
-  get_filename_component(test_name ${test_file} NAME_WE)
+  get_filename_component(test_name ${test_file} NAME_WLE)
   # Drop only the leading "test_" (5 characters)
   string(SUBSTRING ${test_name} 5 -1 test_name)
   add_library_test(${test_name})

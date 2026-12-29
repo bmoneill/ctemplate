@@ -15,7 +15,7 @@ endif()
 file(GLOB TOOL_SOURCES CONFIGURE_DEPENDS "*.c")
 foreach(tool_src ${TOOL_SOURCES})
   # Extract executable name from filename (tool.c -> tool)
-  get_filename_component(tool_name ${tool_src} NAME_WE)
+  get_filename_component(tool_name ${tool_src} NAME_WLE)
 
   # A tool can share your library's name, but two CMake targets cannot
   set(tool_target ${tool_name})
