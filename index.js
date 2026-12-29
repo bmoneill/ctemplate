@@ -1,20 +1,20 @@
 var index =
 [
-    [ "Table of Contents", "index.html#autotoc_md1", null ],
-    [ "Features", "index.html#autotoc_md2", null ],
-    [ "Requirements", "index.html#autotoc_md3", null ],
-    [ "Getting Started", "index.html#autotoc_md4", [
-      [ "Files to Edit", "index.html#autotoc_md5", null ]
+    [ "Table of Contents", "index.html#table-of-contents", null ],
+    [ "Features", "index.html#features", null ],
+    [ "Requirements", "index.html#requirements", null ],
+    [ "Getting Started", "index.html#getting-started", [
+      [ "Files to Edit", "index.html#files-to-edit", null ]
     ] ],
-    [ "Building Your Library", "index.html#autotoc_md6", [
-      [ "Build Options", "index.html#autotoc_md7", null ]
+    [ "Building Your Library", "index.html#building-your-library", [
+      [ "Build Options", "index.html#build-options", null ]
     ] ],
-    [ "Creating Tests", "index.html#autotoc_md8", null ],
-    [ "Running Tests", "index.html#autotoc_md9", null ],
-    [ "Building Docs", "index.html#autotoc_md10", null ],
-    [ "Workflow Status Badges", "index.html#autotoc_md11", null ],
-    [ "Further Reading", "index.html#autotoc_md12", [
-      [ "Resources for Learning C", "index.html#autotoc_md13", null ]
+    [ "Creating Tests", "index.html#creating-tests", null ],
+    [ "Running Tests", "index.html#running-tests", null ],
+    [ "Building Docs", "index.html#building-docs", null ],
+    [ "Workflow Status Badges", "index.html#workflow-status-badges", null ],
+    [ "Further Reading", "index.html#further-reading", [
+      [ "Resources for Learning C", "index.html#resources-for-learning-c", null ]
     ] ],
-    [ "License", "index.html#autotoc_md14", null ]
+    [ "License", "index.html#license", null ]
 ];
