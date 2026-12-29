@@ -99,7 +99,11 @@ $(document).ready(function(){initNavTree('index.html',''); initResizable(); });
 Table of Contents</h1>
 <ul>
 <li>Features</li>
-<li>Getting Started</li>
+<li>Requirements</li>
+<li>Getting Started<ul>
+<li>Files to Edit</li>
+</ul>
+</li>
 <li>Building Your Library<ul>
 <li>Build Options</li>
 </ul>
@@ -125,28 +129,47 @@ Features</h1>
 <li>CI, linting, and GitHub Pages docs generation via GitHub Actions</li>
 </ul>
 <h1><a class="anchor" id="autotoc_md3"></a>
+Requirements</h1>
+<ul>
+<li><a href="https://cmake.org/">CMake</a> 3.20 or newer</li>
+<li>A C compiler, such as GCC or Clang</li>
+<li>Make, or another build tool that CMake supports</li>
+<li>Git, to download this repository and the Unity submodule</li>
+<li><a href="https://www.ruby-lang.org/">Ruby</a>, to build the tests (not needed if you pass <code>-DTEST=OFF</code> to CMake)</li>
+</ul>
+<h1><a class="anchor" id="autotoc_md4"></a>
 Getting Started</h1>
-<p>To get started with this template, simply clone the repository, initialize the Unity submodule, remove the example source/test files, and start adding your own source files and tests.</p>
+<p>To get started with this template, simply clone the repository, initialize the Unity submodule, remove the example source/test/tool files, set your library name and version, and start adding your own source files and tests.</p>
 <p>You can do all this with the following commands:</p>
 <div class="fragment"><div class="line">git clone https://github.com/bmoneill/ctemplate</div>
 <div class="line">cd ctemplate</div>
 <div class="line">git submodule init</div>
 <div class="line">git submodule update</div>
-<div class="line">rm src/mylib.c src/mylib.h test/test_mylib.c tools/mytool.c</div>
-<div class="line">nano src/CMakeLists.txt # Change lines 4-6 to match your library name and version</div>
+<div class="line">rm -f src/mylib.c src/mylib.h test/test_mylib.c tools/mytool.c docs/man/man3/mylib_add.3</div>
+<div class="line">nano CMakeLists.txt # Set LIBRARY_NAME and LIBRARY_VERSION near the top</div>
 <div class="line"> </div>
 <div class="line"># Add your own source files and tests now!</div>
-</div><!-- fragment --><p>Add your source files to the <code>src/</code> directory, your test files to the <code>test/</code> directory, and source files for any binaries in <code>tools/</code>. The CMake build system will automatically find and build everything for you.</p>
-<h1><a class="anchor" id="autotoc_md4"></a>
+</div><!-- fragment --><p>Add your source files to the <code>src/</code> directory, your test files to the <code>test/</code> directory, and source files for any binaries in <code>tools/</code>. The CMake build system will automatically find and build everything for you. It builds an empty library until you add your first source file.</p>
+<p>CMake also writes the library version into a header for you, and installs it with your other headers. Both names come from your library's name, so for <code>mylib</code> you include <code>mylib_version.h</code> and use the <code>MYLIB_VERSION</code> macro.</p>
+<h2><a class="anchor" id="autotoc_md5"></a>
+Files to Edit</h2>
+<p>When you make this template your own, edit these files:</p>
+<ul>
+<li><code>CMakeLists.txt</code>: set <code>LIBRARY_NAME</code> and <code>LIBRARY_VERSION</code>.</li>
+<li><code>Doxyfile</code>: set <code>PROJECT_NAME</code> and <code>PROJECT_BRIEF</code>.</li>
+<li><code><a class="el" href="README_8md.html">README.md</a></code>: replace the title, description and badge URLs with your own.</li>
+<li><code>LICENSE</code>: replace it if you want to use a different license.</li>
+</ul>
+<h1><a class="anchor" id="autotoc_md6"></a>
 Building Your Library</h1>
 <p>To build your library, simply run the following commands in the root directory of the project:</p>
 <div class="fragment"><div class="line">cmake -S . -B build</div>
 <div class="line">cmake --build build</div>
-</div><!-- fragment --><h2><a class="anchor" id="autotoc_md5"></a>
+</div><!-- fragment --><h2><a class="anchor" id="autotoc_md7"></a>
 Build Options</h2>
 <p>You can disable building tests and tools by passing the appropriate options to CMake:</p>
 <div class="fragment"><div class="line">cmake -S . -B build -DTEST=OFF -DTOOLS=OFF</div>
-</div><!-- fragment --><h1><a class="anchor" id="autotoc_md6"></a>
+</div><!-- fragment --><h1><a class="anchor" id="autotoc_md8"></a>
 Creating Tests</h1>
 <p>To create tests for your library, add test source files to the <code>test/</code> directory. Each test file should include the Unity header and define test functions using the Unity macros. For example:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &quot;unity.h&quot;</span></div>
@@ -176,7 +199,7 @@ Creating Tests</h1>
 <div class="line">}</div>
 <div class="ttc" id="amylib_8h_html"><div class="ttname"><a href="mylib_8h.html">mylib.h</a></div><div class="ttdoc">Header file for the mylib library. This file declares the functions provided by the mylib library.</div></div>
 </div><!-- fragment --><p>Test files should be named with the pattern <code>test_*.c</code> and will be automatically included in the test build. You can run the tests using CTest as described in the next section.</p>
-<h1><a class="anchor" id="autotoc_md7"></a>
+<h1><a class="anchor" id="autotoc_md9"></a>
 Running Tests</h1>
 <p>To run the tests, first build the project with tests enabled (the default), and then run:</p>
 <div class="fragment"><div class="line"># Replace YOUR_BUILD_DIR with the actual build directory you used in the</div>
@@ -188,15 +211,15 @@ Running Tests</h1>
 <div class="line">ctest --test-dir build</div>
 <div class="line">ctest --test-dir build -T coverage # Get code coverage</div>
 </div><!-- fragment --><p>The results leave out Unity and your test files, so they only measure your own code.</p>
-<h1><a class="anchor" id="autotoc_md8"></a>
+<h1><a class="anchor" id="autotoc_md10"></a>
 Building Docs</h1>
 <p>To generate documentation using Doxygen, first make sure you have Doxygen installed, then run the following command in the root directory of the project:</p>
 <div class="fragment"><div class="line">doxygen Doxyfile</div>
 </div><!-- fragment --><p>Check the first line of the Doxygen configuration file to see how to set the project name and description. The generated documentation will be in the <code>docs/</code> directory. Check out the sample source file to see how to use Doxygen docstrings in your code.</p>
-<h1><a class="anchor" id="autotoc_md9"></a>
+<h1><a class="anchor" id="autotoc_md11"></a>
 Workflow Status Badges</h1>
 <p>The badges at the top of this README show the status of the CI, documentation build, and linting workflows. When using this template for your own project, make sure to update the badge URLs to point to your own repository.</p>
-<h1><a class="anchor" id="autotoc_md10"></a>
+<h1><a class="anchor" id="autotoc_md12"></a>
 Further Reading</h1>
 <p>Below is documentation for the tools used in this repository.</p>
 <ul>
@@ -204,14 +227,14 @@ Further Reading</h1>
 <li><a href="https://github.com/ThrowTheSwitch/Unity">Unity Test Framework</a></li>
 <li><a href="https://www.doxygen.nl/manual/index.html">Doxygen Documentation</a></li>
 </ul>
-<h2><a class="anchor" id="autotoc_md11"></a>
+<h2><a class="anchor" id="autotoc_md13"></a>
 Resources for Learning C</h2>
 <ul>
 <li><a href="https://www.amazon.com/dp/0131103628">C Programming Language: 2nd Edition</a>. Seriously. Read this book if you can get your hands on it. Some things are a bit outdated, but C really hasn't changed <em>that</em> much since it was first standardized. Great for a hands-on learning experience.</li>
 <li><a href="https://beej.us/guide/bgc/html/split/">Beej's Guide to C Programming</a>. A more modern, very extensive but still reader-friendly guide.</li>
 <li><a href="https://github.com/jflaherty/ptrtut13/blob/master/md/pointers.md">A Tutorial on Pointers and Arrays in C</a>. This tutorial focuses mainly on pointers, which is something a lot of beginners struggle to understand.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md12"></a>
+<h1><a class="anchor" id="autotoc_md14"></a>
 License</h1>
 <p>All text, code, and documentation in this repository, besides the Unity submodule and <a href="CMakeModules/CodeCoverage.cmake">CodeCoverage.cmake</a>, is released under the CC0 1.0 Universal License. See the [LICENSE](LICENSE) file for details. The Unity submodule is licensed under the MIT License (see <a href="external/Unity/LICENSE.txt">external/Unity/LICENSE.txt</a>), and the CodeCoverage.cmake file is licensed under the BSD 3-Clause License (see <a href="CMakeModules/CodeCoverage.cmake">CMakeModules/CodeCoverage.cmake</a>). </p>
 </div></div><!-- PageDoc -->
