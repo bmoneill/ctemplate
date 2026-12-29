@@ -121,8 +121,19 @@ then run:
 # Replace YOUR_BUILD_DIR with the actual build directory you used in the
 # previous step (probably 'build')
 ctest --test-dir YOUR_BUILD_DIR
-ctest --test-dir YOUR_BUILD_DIR -T coverage # Get code coverage
 ```
+
+To get code coverage, build with the `ENABLE_COVERAGE` option turned on (it is off
+by default). Run the tests first, since coverage is recorded while they run:
+
+```bash
+cmake -S . -B build -DENABLE_COVERAGE=ON
+cmake --build build
+ctest --test-dir build
+ctest --test-dir build -T coverage # Get code coverage
+```
+
+The results leave out Unity and your test files, so they only measure your own code.
 
 ## Building Docs
 
