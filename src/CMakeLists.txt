@@ -38,11 +38,6 @@ set_target_properties(
  PUBLIC_HEADER  "${LIBRARY_PUBLIC_HEADERS}"
 )
 
-# Compiler definitions
-if(TEST)
-  set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -DTEST")
-endif()
-
 # Library installation directives
 INSTALL (
  TARGETS ${LIBRARY_NAME} ${LIBRARY_NAME}_static

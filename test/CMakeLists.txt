@@ -12,6 +12,8 @@ function(add_library_test name)
   # Define the test executable
   add_executable(${name}_tests ${test_src} ${runner_src})
   target_include_directories(${name}_tests PRIVATE ${CMAKE_SOURCE_DIR}/test)
+  # TEST is defined for your test code only, not for the library
+  target_compile_definitions(${name}_tests PRIVATE TEST)
 
   target_link_libraries(${name}_tests ${LIBRARY_NAME} Unity)
 
