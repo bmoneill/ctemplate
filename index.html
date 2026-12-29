@@ -182,8 +182,13 @@ Running Tests</h1>
 <div class="fragment"><div class="line"># Replace YOUR_BUILD_DIR with the actual build directory you used in the</div>
 <div class="line"># previous step (probably &#39;build&#39;)</div>
 <div class="line">ctest --test-dir YOUR_BUILD_DIR</div>
-<div class="line">ctest --test-dir YOUR_BUILD_DIR -T coverage # Get code coverage</div>
-</div><!-- fragment --><h1><a class="anchor" id="autotoc_md8"></a>
+</div><!-- fragment --><p>To get code coverage, build with the <code>ENABLE_COVERAGE</code> option turned on (it is off by default). Run the tests first, since coverage is recorded while they run:</p>
+<div class="fragment"><div class="line">cmake -S . -B build -DENABLE_COVERAGE=ON</div>
+<div class="line">cmake --build build</div>
+<div class="line">ctest --test-dir build</div>
+<div class="line">ctest --test-dir build -T coverage # Get code coverage</div>
+</div><!-- fragment --><p>The results leave out Unity and your test files, so they only measure your own code.</p>
+<h1><a class="anchor" id="autotoc_md8"></a>
 Building Docs</h1>
 <p>To generate documentation using Doxygen, first make sure you have Doxygen installed, then run the following command in the root directory of the project:</p>
 <div class="fragment"><div class="line">doxygen Doxyfile</div>
