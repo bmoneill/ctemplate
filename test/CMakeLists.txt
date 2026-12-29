@@ -9,16 +9,23 @@ function(add_library_test name)
         COMMENT "Generating ${runner_src}"
     )
 
-  # Define the test executable
-  add_executable(${name}_tests ${test_src} ${runner_src})
-  target_include_directories(${name}_tests PRIVATE ${CMAKE_SOURCE_DIR}/test)
-  # TEST is defined for your test code only, not for the library
-  target_compile_definitions(${name}_tests PRIVATE TEST)
+  # A tool may already use this target name (tools/mylib_tests.c, for example)
+  set(test_target ${name}_tests)
+  while(TARGET ${test_target})
+    set(test_target ${test_target}_test)
+  endwhile()
 
-  target_link_libraries(${name}_tests ${LIBRARY_NAME} Unity)
+  # Define the test executable
+  add_executable(${test_target} ${test_src} ${runner_src})
+  set_target_properties(${test_target} PROPERTIES OUTPUT_NAME ${name}_tests)
+  target_include_directories(${test_target} PRIVATE ${CMAKE_SOURCE_DIR}/test)
+  # TEST is defined for your test code only, not for the library
+  target_compile_definitions(${test_target} PRIVATE TEST)
+
+  target_link_libraries(${test_target} ${LIBRARY_NAME} Unity)
 
   # Register as a CTest test
-  add_test(NAME ${name} COMMAND ${name}_tests)
+  add_test(NAME ${name} COMMAND ${test_target})
 endfunction()
 
 # Add individual tests here
