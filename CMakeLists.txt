@@ -1,5 +1,10 @@
-cmake_minimum_required(VERSION 3.31.6)
-project("PROJECTNAME" C)
+cmake_minimum_required(VERSION 3.20)
+
+# SET THIS TO YOUR LIBRARY NAME AND VERSION
+set(LIBRARY_NAME "mylib")
+set(LIBRARY_VERSION 0.0)
+
+project("${LIBRARY_NAME}" VERSION ${LIBRARY_VERSION} LANGUAGES C)
 include(CTest)
 
 option(TEST "Enable tests" ON)
@@ -10,10 +15,21 @@ execute_process(
     WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
     OUTPUT_VARIABLE GIT_COMMIT_HASH
     OUTPUT_STRIP_TRAILING_WHITESPACE
+    ERROR_QUIET
 )
 
 # Version
-set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -DPROJECTNAME_VERSION='\"${GIT_COMMIT_HASH}\"'")
+# The version header and macro are named after your library. For "mylib", they are
+# mylib_version.h and MYLIB_VERSION
+string(MAKE_C_IDENTIFIER "${LIBRARY_NAME}" VERSION_PREFIX)
+string(TOUPPER "${VERSION_PREFIX}" VERSION_PREFIX)
+set(VERSION_STRING "${PROJECT_VERSION}")
+if(GIT_COMMIT_HASH)
+  set(VERSION_STRING "${VERSION_STRING}+${GIT_COMMIT_HASH}")
+endif()
+set(VERSION_HEADER "${CMAKE_BINARY_DIR}/include/${LIBRARY_NAME}_version.h")
+configure_file(CMakeModules/version.h.in "${VERSION_HEADER}" @ONLY)
+include_directories("${CMAKE_BINARY_DIR}/include")
 
 # C standard
 set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -std=c99 -D_DEFAULT_SOURCE -D_BSD_SOURCE -D_XOPEN_SOURCE=700 -D_FILE_OFFSET_BITS=64")

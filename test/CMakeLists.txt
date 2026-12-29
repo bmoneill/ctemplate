@@ -1,4 +1,4 @@
-function(add_mylib_test name)
+function(add_library_test name)
   set(test_src "${CMAKE_CURRENT_SOURCE_DIR}/test_${name}.c")
   set(runner_src "${CMAKE_CURRENT_BINARY_DIR}/test_${name}_runner.c")
 
@@ -9,21 +9,30 @@ function(add_mylib_test name)
         COMMENT "Generating ${runner_src}"
     )
 
-  # Define the test executable
-  add_executable(${name}_tests ${test_src} ${runner_src})
-  target_include_directories(${name}_tests PRIVATE ${CMAKE_SOURCE_DIR}/test)
+  # A tool may already use this target name (tools/mylib_tests.c, for example)
+  set(test_target ${name}_tests)
+  while(TARGET ${test_target})
+    set(test_target ${test_target}_test)
+  endwhile()
 
-  # Replace mylib with your library name if you have renamed it
-  target_link_libraries(${name}_tests mylib Unity)
+  # Define the test executable
+  add_executable(${test_target} ${test_src} ${runner_src})
+  set_target_properties(${test_target} PROPERTIES OUTPUT_NAME ${name}_tests)
+  target_include_directories(${test_target} PRIVATE ${CMAKE_SOURCE_DIR}/test)
+  # TEST is defined for your test code only, not for the library
+  target_compile_definitions(${test_target} PRIVATE TEST)
+
+  target_link_libraries(${test_target} ${LIBRARY_NAME} Unity)
 
   # Register as a CTest test
-  add_test(NAME ${name} COMMAND ${name}_tests)
+  add_test(NAME ${name} COMMAND ${test_target})
 endfunction()
 
 # Add individual tests here
-file(GLOB TEST_FILES "test_*.c")
+file(GLOB TEST_FILES CONFIGURE_DEPENDS "test_*.c")
 foreach(test_file ${TEST_FILES})
-  get_filename_component(test_name ${test_file} NAME_WE)
-  string(REPLACE "test_" "" test_name ${test_name})
-  add_mylib_test(${test_name})
+  get_filename_component(test_name ${test_file} NAME_WLE)
+  # Drop only the leading "test_" (5 characters)
+  string(SUBSTRING ${test_name} 5 -1 test_name)
+  add_library_test(${test_name})
 endforeach()

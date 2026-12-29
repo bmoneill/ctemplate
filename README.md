@@ -13,7 +13,9 @@ without worrying about setting up a build system or testing framework.
 ## Table of Contents
 
 - [Features](#features)
+- [Requirements](#requirements)
 - [Getting Started](#getting-started)
+  - [Files to Edit](#files-to-edit)
 - [Building Your Library](#building-your-library)
   - [Build Options](#build-options)
 - [Creating Tests](#creating-tests)
@@ -33,11 +35,20 @@ without worrying about setting up a build system or testing framework.
 - Support for building web documentation using Doxygen
 - CI, linting, and GitHub Pages docs generation via GitHub Actions
 
+## Requirements
+
+- [CMake](https://cmake.org/) 3.20 or newer
+- A C compiler, such as GCC or Clang
+- Make, or another build tool that CMake supports
+- Git, to download this repository and the Unity submodule
+- [Ruby](https://www.ruby-lang.org/), to build the tests (not needed if you pass
+  `-DTEST=OFF` to CMake)
+
 ## Getting Started
 
 To get started with this template, simply clone the repository,
-initialize the Unity submodule, remove the example source/test files, and start
-adding your own source files and tests.
+initialize the Unity submodule, remove the example source/test/tool files, set
+your library name and version, and start adding your own source files and tests.
 
 You can do all this with the following commands:
 
@@ -46,15 +57,29 @@ git clone https://github.com/bmoneill/ctemplate
 cd ctemplate
 git submodule init
 git submodule update
-rm src/mylib.c src/mylib.h test/test_mylib.c tools/mytool.c
-nano src/CMakeLists.txt # Change lines 4-6 to match your library name and version
+rm -f src/mylib.c src/mylib.h test/test_mylib.c tools/mytool.c docs/man/man3/mylib_add.3
+nano CMakeLists.txt # Set LIBRARY_NAME and LIBRARY_VERSION near the top
 
 # Add your own source files and tests now!
 ```
 
 Add your source files to the `src/` directory, your test files to the `test/`
 directory, and source files for any binaries in `tools/`. The CMake build system
-will automatically find and build everything for you.
+will automatically find and build everything for you. It builds an empty library
+until you add your first source file.
+
+CMake also writes the library version into a header for you, and installs it with
+your other headers. Both names come from your library's name, so for `mylib` you
+include `mylib_version.h` and use the `MYLIB_VERSION` macro.
+
+### Files to Edit
+
+When you make this template your own, edit these files:
+
+- `CMakeLists.txt`: set `LIBRARY_NAME` and `LIBRARY_VERSION`.
+- `Doxyfile`: set `PROJECT_NAME` and `PROJECT_BRIEF`.
+- `README.md`: replace the title, description and badge URLs with your own.
+- `LICENSE`: replace it if you want to use a different license.
 
 ## Building Your Library
 

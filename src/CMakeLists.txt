@@ -1,9 +1,4 @@
-project("mylib" C)
-
-# SET THIS TO YOUR LIBRARY NAME AND VERSION
-set(LIBRARY_NAME "mylib")
-set(LIBRARY_VERSION_MAJOR 0)
-set(LIBRARY_VERSION_STRING 0.0)
+# The library name and version are set in the top-level CMakeLists.txt
 
 include(GNUInstallDirs)
 
@@ -13,8 +8,15 @@ INCLUDE_DIRECTORIES (
  "${LIBRARY_BASE_PATH}"
 )
 
-file(GLOB LIBRARY_PUBLIC_SRC "*.c")
-file(GLOB LIBRARY_PUBLIC_HEADERS "*.h")
+file(GLOB LIBRARY_PUBLIC_SRC CONFIGURE_DEPENDS "*.c")
+file(GLOB LIBRARY_PUBLIC_HEADERS CONFIGURE_DEPENDS "*.h")
+list(APPEND LIBRARY_PUBLIC_HEADERS "${VERSION_HEADER}")
+
+# A library needs a source file, so build a placeholder until you add one
+if(NOT LIBRARY_PUBLIC_SRC)
+  set(LIBRARY_PUBLIC_SRC "${CMAKE_CURRENT_BINARY_DIR}/placeholder.c")
+  file(WRITE "${LIBRARY_PUBLIC_SRC}" "const int library_placeholder = 0;\n")
+endif()
 
 add_library (
  ${LIBRARY_NAME} SHARED ${LIBRARY_PUBLIC_SRC}
@@ -26,20 +28,16 @@ add_library (
 
 set_target_properties(
  ${LIBRARY_NAME} PROPERTIES
- VERSION		${LIBRARY_VERSION_STRING}
- SOVERSION	${LIBRARY_VERSION_MAJOR}
- PUBLIC_HEADER  ${LIBRARY_PUBLIC_HEADERS}
+ VERSION		${PROJECT_VERSION}
+ SOVERSION	${PROJECT_VERSION_MAJOR}
+ PUBLIC_HEADER  "${LIBRARY_PUBLIC_HEADERS}"
 )
 
 set_target_properties(
  ${LIBRARY_NAME}_static PROPERTIES
- PUBLIC_HEADER  ${LIBRARY_PUBLIC_HEADERS}
+ OUTPUT_NAME    ${LIBRARY_NAME}
+ PUBLIC_HEADER  "${LIBRARY_PUBLIC_HEADERS}"
 )
-
-# Compiler definitions
-if(TEST)
-  set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -DTEST")
-endif()
 
 # Library installation directives
 INSTALL (

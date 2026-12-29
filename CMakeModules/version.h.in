@@ -1,0 +1,10 @@
+/**
+ * @file @LIBRARY_NAME@_version.h
+ * @brief The version of the @LIBRARY_NAME@ library. CMake generates this file.
+ */
+#ifndef @VERSION_PREFIX@_VERSION_H
+#define @VERSION_PREFIX@_VERSION_H
+
+#define @VERSION_PREFIX@_VERSION "@VERSION_STRING@"
+
+#endif
