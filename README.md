@@ -68,8 +68,9 @@ directory, and source files for any binaries in `tools/`. The CMake build system
 will automatically find and build everything for you. It builds an empty library
 until you add your first source file.
 
-Your code can get the library version from a macro that CMake defines for you.
-It is named after your library in capitals, so it is `MYLIB_VERSION` for `mylib`.
+CMake also writes the library version into a header for you, and installs it with
+your other headers. Both names come from your library's name, so for `mylib` you
+include `mylib_version.h` and use the `MYLIB_VERSION` macro.
 
 ### Files to Edit
 

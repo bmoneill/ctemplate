@@ -10,6 +10,7 @@ INCLUDE_DIRECTORIES (
 
 file(GLOB LIBRARY_PUBLIC_SRC CONFIGURE_DEPENDS "*.c")
 file(GLOB LIBRARY_PUBLIC_HEADERS CONFIGURE_DEPENDS "*.h")
+list(APPEND LIBRARY_PUBLIC_HEADERS "${VERSION_HEADER}")
 
 # A library needs a source file, so build a placeholder until you add one
 if(NOT LIBRARY_PUBLIC_SRC)
