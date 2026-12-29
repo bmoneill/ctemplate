@@ -38,6 +38,16 @@ set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -std=c99 -D_DEFAULT_SOURCE -D_BSD_SOURCE -D_
 set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Wall -Wextra -Wpedantic -Werror")
 set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Wno-unused-parameter -Wno-unused-function -Wno-unused-variable -Wno-missing-field-initializers")
 
+# Code coverage
+option(ENABLE_COVERAGE "Enable code coverage" OFF)
+if(ENABLE_COVERAGE)
+  add_compile_options(--coverage)
+  add_link_options(--coverage)
+  # Only report coverage for your own code, not for Unity or the tests
+  file(WRITE ${CMAKE_BINARY_DIR}/CTestCustom.cmake
+    [[list(APPEND CTEST_CUSTOM_COVERAGE_EXCLUDE "/external/Unity/" "/test/test_" "_runner[.]c$")]])
+endif()
+
 function(Build_Library)
   add_subdirectory(src)
   include_directories(src)

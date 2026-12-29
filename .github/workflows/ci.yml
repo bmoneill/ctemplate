@@ -1,4 +1,4 @@
-# This starter workflow is for a CMake project running on a single platform. There is a different starter workflow if you need cross-platform coverage.
+# This workflow is based on a starter workflow for a CMake project.
 # See: https://github.com/actions/starter-workflows/blob/main/ci/cmake-multi-platform.yml
 name: CI
 
@@ -15,9 +15,13 @@ env:
 jobs:
   build:
     # The CMake configure and build commands are platform agnostic and should work equally well on Windows or Mac.
-    # You can convert this to a matrix build if you need cross-platform coverage.
+    # This is a matrix build, so add to the list of operating systems below to test more platforms.
     # See: https://docs.github.com/en/free-pro-team@latest/actions/learn-github-actions/managing-complex-workflows#using-a-build-matrix
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{matrix.os}}
 
     steps:
       - uses: actions/checkout@v4
@@ -25,7 +29,7 @@ jobs:
           submodules: true
 
       - name: Configure CMake
-        run: cmake -B ${{github.workspace}}/build -DTEST=ON -DTOOLS=OFF
+        run: cmake -B ${{github.workspace}}/build -DTEST=ON -DTOOLS=ON -DENABLE_COVERAGE=ON -DCMAKE_BUILD_TYPE=${{env.BUILD_TYPE}}
 
       - name: Build
         run: cmake --build ${{github.workspace}}/build --config ${{env.BUILD_TYPE}}
@@ -33,11 +37,15 @@ jobs:
       - name: Upload build directory
         uses: actions/upload-artifact@v4
         with:
-          name: build
+          name: build-${{ matrix.os }}
           path: ${{ github.workspace }}/build
 
   test:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{matrix.os}}
     needs: build
 
     steps:
@@ -46,7 +54,7 @@ jobs:
           submodules: true
       - uses: actions/download-artifact@v4
         with:
-          name: build
+          name: build-${{ matrix.os }}
           path: ${{ github.workspace }}/build
 
       - name: Restore execute permissions to test binaries
@@ -56,7 +64,40 @@ jobs:
         run: ctest --test-dir ${{github.workspace}}/build --output-on-failure --verbose
 
       - name: Run test coverage analysis
-        id: coverage
         run: |
-          raw="$(ctest --test-dir ${{github.workspace}}/build -T coverage)"
-          echo "percentage=$(echo "$raw" | tail -n 1 | sed 's/.*: //' | sed 's/\..*//')" >> "$GITHUB_OUTPUT"
+          ctest --test-dir ${{github.workspace}}/build -T coverage | tee coverage.txt
+
+          # ctest succeeds even when it finds no coverage data, so check for it here
+          if ! grep -q "Covered LOC: *[1-9]" coverage.txt; then
+            echo "::error::No coverage data was collected"
+            exit 1
+          fi
+
+          # Show the results on the workflow run's summary page
+          {
+            echo "### Coverage (${{ matrix.os }})"
+            echo '```'
+            sed -n '/Covered LOC:/,$p' coverage.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  sanitizers:
+    # Runs the tests with AddressSanitizer and UndefinedBehaviorSanitizer to catch memory errors
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Configure CMake
+        run: >
+          cmake -B ${{github.workspace}}/build -DTEST=ON -DTOOLS=ON
+          -DCMAKE_BUILD_TYPE=${{env.BUILD_TYPE}}
+          -DCMAKE_C_FLAGS="-fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer"
+
+      - name: Build
+        run: cmake --build ${{github.workspace}}/build
+
+      - name: Run tests
+        run: ctest --test-dir ${{github.workspace}}/build --output-on-failure
