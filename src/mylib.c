@@ -12,6 +12,8 @@
  * @param a The first integer.
  * @param b The second integer.
  * @return The sum of a and b.
+ * @warning The sum must fit in an int, as signed integer overflow is undefined behavior.
+ * The caller is responsible for checking this.
  */
 int mylib_add(int a, int b) { return a + b; }
 
