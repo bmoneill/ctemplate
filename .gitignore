@@ -1,6 +1,7 @@
 /build*/
 vgcore*
 gmon.out
+.DS_Store
 
 docs/html
 
