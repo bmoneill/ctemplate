@@ -78,7 +78,8 @@ When you make this template your own, edit these files:
 
 - `CMakeLists.txt`: set `LIBRARY_NAME` and `LIBRARY_VERSION`.
 - `Doxyfile`: set `PROJECT_NAME` and `PROJECT_BRIEF`.
-- `README.md`: replace the title, description and badge URLs with your own.
+- `README.md`: replace the title, description, badge URLs and license
+  links with your own.
 - `LICENSE`: replace it if you want to use a different license.
 
 ## Building Your Library
@@ -207,8 +208,10 @@ Below is documentation for the tools used in this repository.
 ## License
 
 All text, code, and documentation in this repository, besides the Unity
-submodule and [CodeCoverage.cmake](CMakeModules/CodeCoverage.cmake), is released
-under the CC0 1.0 Universal License. See the [LICENSE](LICENSE) file for details.
+submodule and [CodeCoverage.cmake](https://github.com/bmoneill/ctemplate/blob/main/CMakeModules/CodeCoverage.cmake),
+is released under the CC0 1.0 Universal License. See the
+[LICENSE](https://github.com/bmoneill/ctemplate/blob/main/LICENSE) file for details.
 The Unity submodule is licensed under the MIT License (see
-[external/Unity/LICENSE.txt](external/Unity/LICENSE.txt)), and the
-CodeCoverage.cmake file is licensed under the BSD 3-Clause License (see [CMakeModules/CodeCoverage.cmake](CMakeModules/CodeCoverage.cmake)).
+[external/Unity/LICENSE.txt](https://github.com/ThrowTheSwitch/Unity/blob/master/LICENSE.txt)),
+and the CodeCoverage.cmake file is licensed under the BSD 3-Clause License (see
+[CMakeModules/CodeCoverage.cmake](https://github.com/bmoneill/ctemplate/blob/main/CMakeModules/CodeCoverage.cmake)).
